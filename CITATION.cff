@@ -1,13 +1,44 @@
 cff-version: 1.2.0
-message: "Please cite the 2023 modelling paper when using the TRV implementation."
+message: >-
+  If you use this software, please cite this repository. For the scientific
+  foundations of the TRV model, also acknowledge Xu, Fu and Di (2008) and
+  Tol and Madessa (2023). Cite Amato et al. (2022) when discussing the
+  qualitative experimental pre-validation.
+type: software
 title: "Transient Thermostatic Radiator Valve (TRV) Model in Python"
 authors:
   - family-names: Tol
     given-names: Hakan İbrahim
 version: 1.0.0
-date-released: 2026-12-15
 repository-code: "https://github.com/DrTol/dh-trv-model"
+url: "https://github.com/DrTol/dh-trv-model"
+license: MIT
+keywords:
+  - thermostatic radiator valve
+  - TRV
+  - transient thermal modelling
+  - district heating
+  - hydronic radiator
+  - building energy simulation
+  - Python
 references:
+  # Original TRV modelling foundation
+  - type: article
+    title: "Dynamic simulation of space heating systems with radiators controlled by TRVs in buildings"
+    authors:
+      - family-names: Xu
+        given-names: Baoping
+      - family-names: Fu
+        given-names: Lin
+      - family-names: Di
+        given-names: Hongfa
+    year: 2008
+    journal: "Energy and Buildings"
+    volume: "40"
+    issue: "9"
+    doi: "10.1016/j.enbuild.2008.03.004"
+
+  # Equations (10)-(12) underlying this Python implementation
   - type: article
     title: "Development of a white-box dynamic building thermal model integrated with a heating system"
     authors:
@@ -16,6 +47,26 @@ references:
       - family-names: Madessa
         given-names: Habtamu Bayera
     year: 2023
-    journal: Journal of Building Engineering
+    journal: "Journal of Building Engineering"
     volume: "68"
-    doi: 10.1016/j.jobe.2023.106038
+    doi: "10.1016/j.jobe.2023.106038"
+
+  # Experimental reference for qualitative pre-validation only
+  - type: conference-paper
+    title: "Laboratory test of commercial smart radiator thermostats when used for load shifting"
+    authors:
+      - family-names: Amato
+        given-names: Virginia
+      - family-names: Hauge Broholt
+        given-names: Thea
+      - family-names: Rævdal Lund Christensen
+        given-names: Louise
+      - family-names: Elbæk Hedegaard
+        given-names: Rasmus
+      - family-names: Dahl Knudsen
+        given-names: Michael
+      - family-names: Petersen
+        given-names: Steffen
+    year: 2022
+    doi: "10.34641/clima.2022.163"
+    url: "https://proceedings.open.tudelft.nl/clima2022/article/view/163"
