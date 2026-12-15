@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Please cite the 2023 modelling paper when using the TRV implementation."
+title: "Transient Thermostatic Radiator Valve (TRV) Model in Python"
+authors:
+  - family-names: Tol
+    given-names: Hakan İbrahim
+version: 1.0.0
+date-released: 2026-12-15
+repository-code: "https://github.com/DrTol/dh-trv-model"
+references:
+  - type: article
+    title: "Development of a white-box dynamic building thermal model integrated with a heating system"
+    authors:
+      - family-names: Tol
+        given-names: Hakan İbrahim
+      - family-names: Madessa
+        given-names: Habtamu Bayera
+    year: 2023
+    journal: Journal of Building Engineering
+    volume: "68"
+    doi: 10.1016/j.jobe.2023.106038

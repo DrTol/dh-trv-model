@@ -1,0 +1,3 @@
+# Optional. The TRV function and automated tests require Python standard library only.
+# Install this file for plots in example and pre-validation scripts.
+matplotlib>=3.7,<4
