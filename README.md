@@ -106,11 +106,11 @@ $$
 \tag{10}
 $$
 
-Here, \(T_{\mathrm{in}}\) is indoor/room air temperature [°C], \(T_{\mathrm{sen}}\) is the thermostat sensor temperature [°C], and \(\tau_{\mathrm{sen}}\) is the **first-order sensor time constant** [s]. The sensor responds progressively rather than instantaneously to a change in room temperature.
+Here, $T_{\mathrm{in}}$ is indoor/room air temperature [°C], $T_{\mathrm{sen}}$ is the thermostat sensor temperature [°C], and $\tau_{\mathrm{sen}}$ is the **first-order sensor time constant** [s]. The sensor responds progressively rather than instantaneously to a change in room temperature.
 
 ### 3.2 Exact discrete-time solution: Equation (11)
 
-Assuming room temperature is constant during each numerical time interval \(\Delta t\), integration gives:
+Assuming room temperature is constant during each numerical time interval $\Delta t$, integration gives:
 
 $$
 \boxed{
@@ -123,7 +123,7 @@ $$
 
 This is an **exact zero-order-hold update** for the first-order sensor equation. It avoids the numerical stability restriction associated with explicit Euler integration of this subsystem. It does **not** eliminate errors resulting from an inadequately sampled input temperature trajectory.
 
-The model assumes `room_temperature_C[j]` acts over the interval from sample \(j\) to \(j+1\). The user specifies an initial sensor temperature, or the function defaults to the first room-temperature sample.
+The model assumes `room_temperature_C[j]` acts over the interval from sample $j$ to $j+1$. The user specifies an initial sensor temperature, or the function defaults to the first room-temperature sample.
 
 ### 3.3 Temperature error and mass-flow regulation: Equation (12)
 
@@ -133,7 +133,7 @@ $$
 \boxed{\Delta T^j=T_{\mathrm{set}}^j-T_{\mathrm{sen}}^j}
 $$
 
-where \(T_{\mathrm{set}}\) is the selected temperature setpoint [°C]. Following the piecewise quadratic relation reported in Tol and Madessa (2023):
+where $T_{\mathrm{set}}$ is the selected temperature setpoint [°C]. Following the piecewise quadratic relation reported in Tol and Madessa (2023):
 
 $$
 \boxed{
@@ -147,17 +147,17 @@ $$
 \tag{12}
 $$
 
-Here, \(\dot m_w\) is the radiator water mass-flow rate [kg/s]. The coefficients and the nominal flow limits belong to this **published example characteristic**, not to the named Danfoss, Resideo or IMI products. They are **not universal manufacturer \(K_v\) curves**.
+Here, $\dot m_w$ is the radiator water mass-flow rate [kg/s]. The coefficients and the nominal flow limits belong to this **published example characteristic**, not to the named Danfoss, Resideo or IMI products. They are **not universal manufacturer $K_v$ curves**.
 
-**Implementation safeguard, separate from the published equation:** The quadratic reaches its vertex at approximately \(\Delta T=6.401\) K and subsequently decreases, becoming nonphysical for sufficiently large positive errors. In `trv.py`, its argument is capped at this vertex and the resulting flow is bounded by the user-selected minimum and maximum. This safeguard preserves a monotonic opening response but is **an implementation choice, not a new experimentally established valve characteristic**.
+**Implementation safeguard, separate from the published equation:** The quadratic reaches its vertex at approximately $\Delta T=6.401$ K and subsequently decreases, becoming nonphysical for sufficiently large positive errors. In `trv.py`, its argument is capped at this vertex and the resulting flow is bounded by the user-selected minimum and maximum. This safeguard preserves a monotonic opening response but is **an implementation choice, not a new experimentally established valve characteristic**.
 
 The flow characteristic is evaluated at each sample using the current setpoint and modelled sensor temperature. Consequently, a setpoint step can cause an **instantaneous computed mass-flow change**; additional actuator, motor, hydraulic and electronic-control dynamics are not included.
 
 ### 3.4 Manufacturer response time versus sensor time constant
 
-A manufacturer-stated **response time** or **closing time** must not automatically be equated to the sensor time constant \(\tau_{\mathrm{sen}}\). These quantities can refer to measured valve movement or water-flow response, and the definitions depend on the relevant product tests (including EN 215).
+A manufacturer-stated **response time** or **closing time** must not automatically be equated to the sensor time constant $\tau_{\mathrm{sen}}$. These quantities can refer to measured valve movement or water-flow response, and the definitions depend on the relevant product tests (including EN 215).
 
-If no calibrated `tau_sensor_s` is supplied, the function uses a **transparent modelling proxy**: it assumes the quoted response time corresponds to a chosen fraction \(f\) of an ideal first-order sensor response,
+If no calibrated `tau_sensor_s` is supplied, the function uses a **transparent modelling proxy**: it assumes the quoted response time corresponds to a chosen fraction $f$ of an ideal first-order sensor response,
 
 $$
 \boxed{
@@ -165,7 +165,7 @@ $$
 }
 $$
 
-where \(t_{\mathrm{response,min}}\) is the catalogue time in minutes. The default \(\;f=1-e^{-1}\approx0.6321\;\) gives a numerical time constant equal to the selected response time converted to seconds. **This equality is assumed, not independently demonstrated for those products.**
+where $t_{\mathrm{response,min}}$ is the catalogue time in minutes. The default $\;f=1-e^{-1}\approx0.6321\;$ gives a numerical time constant equal to the selected response time converted to seconds. **This equality is assumed, not independently demonstrated for those products.**
 
 For measured or calibrated dynamics, explicitly specify `tau_sensor_s`:
 
@@ -183,7 +183,7 @@ Xu, Fu and Di (2008) report using a **10-minute TRV time constant** in their stu
 
 ## 4. Manufacturer TRV response-time catalogue
 
-The implementation offers selectable **manufacturer reference profiles** for ease of sensitivity analysis. These values represent manufacturer-published **response or closing times**, not independently fitted values of \(\tau_{\mathrm{sen}}\). Selecting a profile changes the provisional sensor dynamics; it does **not** change the quadratic flow coefficients.
+The implementation offers selectable **manufacturer reference profiles** for ease of sensitivity analysis. These values represent manufacturer-published **response or closing times**, not independently fitted values of $\tau_{\mathrm{sen}}$. Selecting a profile changes the provisional sensor dynamics; it does **not** change the quadratic flow coefficients.
 
 ### 4.1 Danfoss
 
@@ -234,13 +234,13 @@ trv(
     initial_sensor_C=None,
     tau_sensor_s=None,
     response_time_min=None,
-    assumed_response_fraction=1.0 - exp(-1.0),
+    assumed_response_fraction=0.6321205588,
     mass_flow_max_kg_s=0.03,
     mass_flow_min_kg_s=0.0001,
 )
 ~~~
 
-The signature above shows defaults conceptually; `math.exp` is used in the actual implementation. Import the function with `from trv import trv`.
+The displayed default response fraction is rounded; the implementation uses `1.0 - math.exp(-1.0)`. Import the function with `from trv import trv`.
 
 | Input | Meaning | Unit / format |
 | --- | --- | --- |
@@ -336,7 +336,7 @@ The tests check the implementation's mathematical behaviour and basic input hand
 - First-order, lumped sensor response.
 - Zero-order-hold room temperature between samples.
 - Simplified quadratic relation between setpoint error and water mass flow.
-- User-specified minimum and maximum flow bounds; pressure-drop/valve-\(K_v\) relationships not included.
+- User-specified minimum and maximum flow bounds; pressure-drop/valve-$K_v$ relationships not included.
 - Hysteresis, actuator dead band, valve-stem travel dynamics and electronic PI/PID control are neglected.
 - The manufacturer catalogue supplies **provisional response-time references**, not independently fitted model coefficients.
 - Sensor temperature is assumed representative of the room-air input; local thermal effects from the radiator or sensor mounting are not simulated.
