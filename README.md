@@ -1,7 +1,10 @@
-# Thermostatic Radiator Valve (TRV) Dynamic Model in Python
+# Transient Thermostatic Radiator Valve (TRV) Model in Python
 
 **Open-source, physics-based transient model of thermostatic radiator valve (TRV) sensor dynamics and hydronic radiator water-flow regulation.** Designed for research in **district heating, hydronic heating systems, building thermal simulation, radiator control, low-temperature heating and demand response**.
 
+[![Zenodo DOI: 10.5281/zenodo.25229545](https://zenodo.org/badge/DOI/10.5281/zenodo.25229545.svg)](https://doi.org/10.5281/zenodo.25229545)
+
+**Software release:** [v1.0.0](https://github.com/DrTol/dh-trv-model/releases/tag/v1.0.0) · **Version DOI:** [10.5281/zenodo.25229545](https://doi.org/10.5281/zenodo.25229545)  
 **Scientific author and project lead:** Dr. Hakan İbrahim Tol  
 **Code development:** ChatGPT (OpenAI, GPT-6, 2026), under the author's scientific direction  
 **Implementation:** Python 3.10+; core model uses the standard library only  
@@ -374,6 +377,15 @@ In a future coupled application, the TRV model could supply the time-dependent r
 
 ## 10. Scientific references and citation
 
+### Cite the software release
+
+**Tol, H. İ. (2026).** *Transient Thermostatic Radiator Valve (TRV) Model in Python* (Version v1.0.0) [Computer software]. Zenodo. **https://doi.org/10.5281/zenodo.25229545**
+
+The DOI above identifies the published **v1.0.0** software release. For analyses that use the software, cite the particular version employed and acknowledge the underlying scientific references below. This Zenodo DOI is distinct from the DOI of the 2023 journal article.
+
+**[GitHub v1.0.0 release](https://github.com/DrTol/dh-trv-model/releases/tag/v1.0.0)** · **[Zenodo v1.0.0 record](https://doi.org/10.5281/zenodo.25229545)** · **[Citation metadata](CITATION.cff)**
+
+
 **[1] Original TRV modelling foundation**
 
 Xu, B., Fu, L. and Di, H. (2008). *Dynamic simulation of space heating systems with radiators controlled by TRVs in buildings*. **Energy and Buildings**, **40**, 1755–1764. https://doi.org/10.1016/j.enbuild.2008.03.004.
@@ -386,7 +398,7 @@ Tol, H. İ. and Madessa, H. B. (2023). *Development of a white-box dynamic build
 
 Amato, V., Hauge Broholt, T., Rævdal Lund Christensen, L. R., Elbæk Hedegaard, R., Dahl Knudsen, M. and Petersen, S. (2022). *Laboratory test of commercial smart radiator thermostats when used for load shifting*. **CLIMA 2022 Conference**. https://doi.org/10.34641/clima.2022.163.
 
-**Please cite Xu et al. (2008) for the original TRV modelling concept, Tol and Madessa (2023) for the particular mathematical formulation implemented here, and Amato et al. (2022) when discussing the qualitative experimental benchmark.** Software metadata for citing the repository itself are provided in [CITATION.cff](CITATION.cff). Manufacturer product references are linked in [Section 4](#4-manufacturer-trv-response-time-catalogue) and [REFERENCES.md](REFERENCES.md).
+**Please cite the software DOI above when using this GitHub release.** Cite Xu et al. (2008) for the original TRV modelling concept, Tol and Madessa (2023) for the particular mathematical formulation, and Amato et al. (2022) when discussing the qualitative experimental benchmark. Software metadata are provided in [CITATION.cff](CITATION.cff). Manufacturer product references appear in [Section 4](#4-manufacturer-trv-response-time-catalogue) and [REFERENCES.md](REFERENCES.md).
 
 ## 11. Acknowledgements and dedication
 
